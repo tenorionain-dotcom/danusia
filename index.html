@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Danusia</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+    overflow-x: hidden;
+    background: #000;
+}
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 10px 0;
+    z-index: 2000;
+    background: rgba(0,0,0,0.4);
+}
+nav button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    background: #ff6b81;
+    color: #fff;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+nav button:hover { background: #ff4757; }
+
+.page {
+    width: 100%;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 50px 20px;
+    display: none;
+    overflow-y: auto;
+    color: #fff;
+    text-align: center;
+}
+
+/* Intro */
+#intro {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 4em;
+    font-weight: bold;
+    background: linear-gradient(to right, #ff7eb3, #ff758c);
+    position: relative;
+    z-index: 100;
+}
+
+/* Hello Kitty GIFs intro */
+.intro-animation {
+    position: absolute;
+    background-size: contain;
+    background-repeat: no-repeat;
+    z-index: 50;
+    pointer-events: none;
+    animation: floatIntro 5s linear infinite;
+}
+@keyframes floatIntro {
+    0% { transform: translateY(0) rotate(0deg); opacity:1; }
+    50% { transform: translateY(-50px) rotate(20deg); opacity:0.7; }
+    100% { transform: translateY(0) rotate(0deg); opacity:1; }
+}
+
+/* Página 1 */
+#page1 { 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    gap: 20px; 
+    background: linear-gradient(to right, #ff7eb3, #ff758c); /* mismo color que las demás páginas */
+    z-index: 200; 
+}
+.photo-gallery { display: flex; justify-content: center; flex-wrap: wrap; gap: 20px; }
+.photo-gallery img { width: 200px; height: 200px; object-fit: cover; border-radius: 20px; border: 3px solid #fff; box-shadow: 0 5px 20px rgba(0,0,0,0.5); }
+.poem, .letter { background: rgba(255,255,255,0.2); padding: 20px; border-radius: 20px; max-width: 700px; font-style: italic; text-shadow: 1px 1px 2px #000; }
+
+/* Página 2 */
+#page2 { background: linear-gradient(to right, #ff7eb3, #ff758c); z-index: 300; display: flex; justify-content: center; align-items: center; padding: 50px 20px; position: relative; overflow: hidden; }
+.love-text { max-width: 700px; font-family: 'Dancing Script', cursive; font-size: 1.3em; line-height: 1.3; color: #2b0a60; text-align: left; white-space: pre-wrap; z-index: 10; }
+
+/* Página 3 Poemas */
+#page3 { background: linear-gradient(to right, #ff7eb3, #ff758c); z-index: 350; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 50px 20px; overflow-y: auto; }
+.poem3 { font-family: 'Dancing Script', cursive; font-size: 1.2em; line-height: 1.6; color: #8b004b; margin-bottom: 20px; text-align: left; opacity: 0; animation: fadeIn 2s forwards; }
+
+/* Página 4 */
+#page4 { background: linear-gradient(to right, #ff7eb3, #ff758c); z-index: 400; display: flex; flex-direction: column; justify-content: center; align-items: center; font-size: 3em; font-weight: bold; text-shadow: 2px 2px 5px #000; position: relative; overflow: hidden; }
+
+/* Corazones */
+.heart { position: absolute; width: 20px; height: 20px; background: red; transform: rotate(-45deg); animation: float 6s linear infinite; border-radius: 50%; z-index: 5; }
+.heart:before, .heart:after { content: ''; position: absolute; width: 20px; height: 20px; background: red; border-radius: 50%; }
+.heart:before { top: -10px; left: 0; } .heart:after { left: 10px; top: 0; }
+
+@keyframes float { 0% {transform: translateY(-50px) rotate(-45deg); opacity:1;} 100% {transform: translateY(100vh) rotate(-45deg); opacity:0;} }
+
+@keyframes fadeIn { from {opacity:0; transform: translateY(20px);} to {opacity:1; transform: translateY(0);} }
+</style>
+</head>
+<body>
+
+<audio autoplay loop>
+    <source src="musica.mp3" type="audio/mp3">
+</audio>
+
+<nav>
+    <button onclick="showPage('intro')">Intro</button>
+    <button onclick="showPage('page1')">Página 1</button>
+    <button onclick="showPage('page2')">Página 2</button>
+    <button onclick="showPage('page3')">Poemas</button>
+    <button onclick="showPage('page4')">Final</button>
+</nav>
+
+<div class="page" id="intro">PARA TI...</div>
+
+<div class="page" id="page1">
+    <h1>Mi princesita preciosa <3 </h1>
+    <div class="photo-gallery">
+        <img src="foto1 (2).jpeg" alt="Foto 1">
+        <img src="foto2.jpeg" alt="Foto 2">
+        <img src="foto3.jpeg" alt="Foto 3">
+    
+    </div>
+    <div class="poem">"Eres mi sol en los días nublados, mi refugio en la tormenta, y cada latido de mi corazón susurra tu nombre."</div>
+    <div class="letter">Hoy quise hacer algo especial para ti, un pequeño mundo donde nuestro amor brilla. Te amo con toda mi alma mi amor. 💌</div>
+</div>
+
+<div class="page" id="page2"><div class="love-text" id="typing"></div></div>
+
+<div class="page" id="page3">
+    <div class="poem3">1. "Amarte es descubrir cada rincón del universo en tu mirada, un mundo infinito de suspiros compartidos y silencios que hablan más que palabras."</div>
+    <div class="poem3">2. "Tus abrazos son mapas donde me pierdo feliz, tus besos constelaciones que iluminan mis noches más oscuras."</div>
+    <div class="poem3">3. "Si pudiera tejer los segundos contigo, formaría un tapiz de risas, caricias y sueños que jamás se desvanecen."</div>
+    <div class="poem3">4. "Cada instante que vivo a tu lado es un poema que la eternidad quisiera aprender de memoria."</div>
+    <div class="poem3">5. "Eres melodía en mi silencio, fuego en mi invierno y la certeza infinita de que el amor verdadero existe."</div>
+</div>
+
+<div class="page" id="page4">
+    FELI 9 MESES AMOR DE MI VIDA Y ETERNIDAD ❤️‍🩹
+</div>
+
+<script>
+// Mostrar página
+function showPage(id){
+    document.querySelectorAll('.page').forEach(p=>p.style.display='none');
+    document.getElementById(id).style.display='flex';
+}
+
+// Página 2: máquina de escribir
+const textLines = [
+`Mi amor,
+
+A veces me pregunto cómo tuve la suerte de encontrarte en este vasto mundo, y cada vez que lo hago, me doy cuenta de que no hay respuesta suficiente para describir lo agradecida que estoy por tenerte en mi vida. Te amo con toda mi alma, con una intensidad que me hace sonreír incluso en los momentos más simples, solo al pensar en ti.
+
+Eres la persona más hermosa que he conocido, no solo por tu rostro o tu sonrisa, sino por la luz que irradias desde tu corazón. Esa forma en que cuidas, en que sueñas, en que me haces sentir que cada momento a tu lado es un tesoro… eso no tiene comparación. Me tienes completamente enamorada; no hay rincón de mi ser que no te pertenezca.
+
+Me fascina la manera en que logras que incluso lo cotidiano se sienta extraordinario. Cada palabra tuya, cada gesto, cada risa tuya, se quedan grabados en mí como si fueran un eco eterno que no quiero que se detenga jamás. Contigo aprendí que el amor no solo se siente, sino que se vive, se respira, se convierte en la melodía que acompaña cada uno de mis días.
+
+No quiero que esto suene común porque tú no eres común. Eres un universo entero en una sola persona: misteriosa, brillante, tierna, valiente, y, sobre todo, mía en la forma más hermosa que alguien podría imaginar. Gracias por enseñarme que amar es mucho más que palabras; es elegir a alguien todos los días, con todo lo que somos y seremos.
+
+Te amo más allá de lo que las palabras pueden abarcar, más allá de lo que incluso mi corazón puede sostener. Y aún así, cada latido mío me recuerda que nunca será suficiente para demostrar lo mucho que significas para mí.
+`
+];
+let iLine=0, iChar=0;
+const typingContainer=document.getElementById('typing');
+function typeChar(){
+    if(iLine<textLines.length){
+        if(iChar<textLines[iLine].length){
+            typingContainer.textContent += textLines[iLine].charAt(iChar);
+            iChar++;
+            setTimeout(typeChar,20);
+        }else{
+            typingContainer.textContent += '\n\n';
+            iLine++; iChar=0;
+            setTimeout(typeChar,200);
+        }
+    }
+}
+typeChar();
+
+// Corazones cayendo Página 2 y Final
+function createHeart(){
+    const heart2=document.createElement('div');
+    heart2.classList.add('heart');
+    heart2.style.left=Math.random()*window.innerWidth+'px';
+    heart2.style.width=Math.random()*15+10+'px';
+    heart2.style.height=heart2.style.width;
+    heart2.style.animationDuration=(Math.random()*3+4)+'s';
+    document.getElementById('page2').appendChild(heart2);
+
+    const heart4=document.createElement('div');
+    heart4.classList.add('heart');
+    heart4.style.left=Math.random()*window.innerWidth+'px';
+    heart4.style.width=Math.random()*15+10+'px';
+    heart4.style.height=heart4.style.width;
+    heart4.style.animationDuration=(Math.random()*3+4)+'s';
+    document.getElementById('page4').appendChild(heart4);
+
+    setTimeout(()=>{heart2.remove(); heart4.remove();},7000);
+}
+setInterval(createHeart,300);
+
+// Intro Hello Kitty GIFs
+const kittyGIF = "https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExMzRrbmVpZGluYjhnNWQycm16OWZpcGl5anVpdjR5Z2J3NXU4aG50eSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/kZqbBT64ECtjy/giphy.gif";
+function createKittyGIFs(){
+    const intro = document.getElementById('intro');
+    const positions = [
+        {top:'10px', left:'10px'}, {top:'10px', right:'10px'},
+        {bottom:'10px', left:'10px'}, {bottom:'10px', right:'10px'},
+        {top:'60px', left:'40%'}, {bottom:'60px', left:'40%'}
+    ];
+    positions.forEach(pos=>{
+        const gif = document.createElement('div');
+        gif.classList.add('intro-animation');
+        gif.style.backgroundImage = `url('${kittyGIF}')`;
+        gif.style.width='250px';
+        gif.style.height='250px';
+        Object.assign(gif.style,pos);
+        intro.appendChild(gif);
+    });
+}
+createKittyGIFs();
+
+// Iniciar mostrando solo intro
+window.onload=function(){showPage('intro');};
+</script>
+
+</body>
+</html>
